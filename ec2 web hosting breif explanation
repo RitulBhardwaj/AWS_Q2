@@ -1,0 +1,12 @@
+1. Instance Setup (Brief Explanation)
+A free-tier Amazon Linux 2 EC2 instance is launched inside a public subnet so it can be accessed from the internet. The subnet has an Internet Gateway attached, and the route table contains a route that sends all internet traffic (0.0.0.0/0) through the IGW.
+While launching the instance, a Security Group is created. It allows HTTP traffic on port 80 from anywhere so that the website is publicly accessible. SSH access on port 22 is restricted to only the developer’s IP address for security. The instance is assigned a public IPv4 address so it can be reached directly through a web browser.
+
+2. Nginx Installation and Website Setup (Brief Explanation)
+After connecting to the EC2 instance using SSH, the system packages are updated. Nginx is then installed using the Amazon Linux Extras repository. Once installed, the Nginx service is started and enabled so it runs automatically on every reboot.
+The static resume website file (index.html) is placed inside the default Nginx web directory located at /usr/share/nginx/html/. When the user accesses the public IP of the instance in a browser, Nginx serves this HTML file, making the resume visible online.
+
+3. Hardening Steps (Brief Explanation)
+Security best practices are applied to protect the instance. The Security Group only opens essential ports: HTTP for the website and SSH restricted to the developer’s IP.
+Operating system packages are kept updated to reduce vulnerabilities. Root login via SSH is disabled, and only key-based authentication is used.
+Nginx is also hardened by disabling the server version information in its configuration to avoid revealing unnecessary details. IAM credentials are not stored on the instance; instead, IAM roles are used if AWS access is required.
